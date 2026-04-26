@@ -188,9 +188,9 @@ If REGEXP is non-nil, treat STRING as a regular expression."
 ;;(require 'sourcegraph nil 'noerror)
 
 ;; guide-key
-(setq guide-key/guide-key-sequence '("C-c p" "C-x r"))
-(guide-key-mode 1)
-(setq guide-key/recursive-key-sequence-flag t)
+;; (setq guide-key/guide-key-sequence '("C-c p" "C-x r"))
+;; (guide-key-mode 1)
+;; (setq guide-key/recursive-key-sequence-flag t)
 
 ;; ag
 (setq ag-highlight-search t)
@@ -313,6 +313,9 @@ If REGEXP is non-nil, treat STRING as a regular expression."
 (require 'ctags)
 (setq tags-revert-without-query t)
 
+;; iedit
+(require 'iedit)
+
 ;; misc config
 (fmakunbound 'suspend-frame)
 (defalias 'yes-or-no-p 'y-or-n-p)
@@ -335,11 +338,54 @@ If REGEXP is non-nil, treat STRING as a regular expression."
 (setq js-indent-level 4)
 
 ;; ruby-mode
-;; (eval-after-load 'company
-;;   '(push 'company-robe company-backends))
-(when (require 'smartparens nil 'noerror)
-  (require 'smartparens-ruby))
-(add-hook 'ruby-mode-hook #'smartparens-mode)
+(eval-after-load 'company
+  '(push 'company-robe company-backends))
+;; (when (require 'smartparens nil 'noerror)
+;;   (require 'smartparens-ruby))
+;; (add-hook 'ruby-mode-hook #'smartparens-mode)
+(eval-after-load "ruby-mode"
+  '(progn
+     (defun ruby-imenu-create-index-in-block (prefix beg end)
+       "Create an imenu index of methods inside a block."
+       (let ((index-alist '()) (case-fold-search nil)
+             name next pos decl sing)
+         (goto-char beg)
+         (while (re-search-forward "^\\s *\\(\\(class\\s +\\|\\(class\\s *<<\\s *\\)\\|module\\s +\\)\\([^\(<\n ]+\\)\\|\\(def\\|alias\\|command\\)\\s +\\([^\(\n ]+\\)\\)" end t)
+           (setq sing (match-beginning 3))
+           (setq decl (match-string 5))
+           (setq next (match-end 0))
+           (setq name (or (match-string 4) (match-string 6)))
+           (setq pos (match-beginning 0))
+           (cond
+            ((string= "command" decl)
+             (setq name (concat decl name))
+             (if prefix (setq name (concat prefix name)))
+             (push (cons name pos) index-alist))
+            ((string= "alias" decl)
+             (if prefix (setq name (concat prefix name)))
+             (push (cons name pos) index-alist))
+            ((string= "def" decl)
+             (if prefix
+                 (setq name
+                       (cond
+                        ((string-match "^self\." name)
+                         (concat (substring prefix 0 -1) (substring name 4)))
+                        (t (concat prefix name)))))
+             (push (cons name pos) index-alist)
+             (ruby-accurate-end-of-block end))
+            (t
+             (if (string= "self" name)
+                 (if prefix (setq name (substring prefix 0 -1)))
+               (if prefix (setq name (concat (substring prefix 0 -1) "::" name)))
+               (push (cons name pos) index-alist))
+             (ruby-accurate-end-of-block end)
+             (setq beg (point))
+             (setq index-alist
+                   (nconc (ruby-imenu-create-index-in-block
+                           (concat name (if sing "." "#"))
+                           next beg) index-alist))
+             (goto-char beg))))
+         index-alist))))
 
 ;; Set up hooks.
 
@@ -387,9 +433,9 @@ If REGEXP is non-nil, treat STRING as a regular expression."
   )
 
 (defun my-ruby-mode-hook ()
-  ;;(set (make-local-variable 'company-backends) '(company-robe))
-  ;; (robe-mode 1)
-  ;;(company-mode 1)
+  (set (make-local-variable 'company-backends) '(company-robe))
+  (robe-mode 1)
+  (company-mode 1)
   )
 
 (defun my-php-mode-hook ()

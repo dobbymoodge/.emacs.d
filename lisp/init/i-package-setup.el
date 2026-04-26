@@ -23,10 +23,10 @@
 ;; set up package repos
 (when (< emacs-major-version 24)
   (add-to-list 'package-archives '("gnu" . "http://elpa.gnu.org/packages/")))
-(add-to-list 'package-archives
-             '("melpa" . "http://melpa.milkbox.net/packages/") t)
-(add-to-list 'package-archives
-             '("marmalade" . "http://marmalade-repo.org/packages/") t)
+;; (add-to-list 'package-archives
+;;              '("melpa" . "http://melpa.milkbox.net/packages/") t)
+;; (add-to-list 'package-archives
+;;              '("marmalade" . "http://marmalade-repo.org/packages/") t)
 
 ;; install packages
 (setq packages '(
@@ -45,8 +45,6 @@
                  gist
                  git-gutter
                  git-link
-                 go-eldoc
-                 go-mode
                  guide-key
                  helm
                  iedit
@@ -83,10 +81,10 @@
 ;;               (package--mapc #'package--add-to-compatibility-table))))))
 
 
-;; NOTE: after 25.0 this may not be needed.
-(package-initialize t) ; read packages without loading
-(samer-get-packages packages)
-(package-initialize)
+;; ;; NOTE: after 25.0 this may not be needed.
+;; (package-initialize t) ; read packages without loading
+;; (samer-get-packages packages)
+;; (package-initialize)
 
 (provide 'i-package-setup)
 ;;; i-package-setup.el ends here

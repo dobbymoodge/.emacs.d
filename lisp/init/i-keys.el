@@ -130,6 +130,7 @@
 (global-set-key (kbd "M-m") 'move-beginning-of-line)
 
 (global-set-key (kbd "C-c C-j") 'imenu)
+(global-set-key (kbd "s-j") 'imenu)
 
 ;; make C-x b and C-x C-b the same
 ;; (global-set-key (kbd "C-x C-b") 'ido-switch-buffer)
@@ -198,6 +199,10 @@
 (global-set-key (kbd "s-x r") 'ruby-mode)
 (global-set-key (kbd "s-x m") 'menu-bar-mode)
 (global-set-key (kbd "s-x s-x") 'visual-line-mode)
+
+;; global overrides
+(global-set-key (kbd "M-g") 'goto-line)
+(global-set-key (kbd "C-x M-;") 'comment-line)
 
 ;; emacs server
 (global-set-key [f1] 'server-start)
