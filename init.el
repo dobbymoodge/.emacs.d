@@ -32,30 +32,8 @@
                 (abbreviate-file-name (buffer-file-name))
                   "%b"))))
 
-;; Frrom githujb.com/lewang/flx
+;; From github.com/lewang/flx
 (setq gc-cons-threshold 20000000)
-
-
-(defun samer-mac-kinesis-keybindings ()
-  "Set keybindings for the Kinesis keyboard on OS X."
-  (interactive)
-  (setq mac-command-modifier 'meta)
-  (setq mac-option-modifier 'meta)
-  (global-set-key [kp-delete] 'delete-char))
-
-(defun samer-mac-std-keybindings ()
-  "Set keybindings for the standard Mac keyboard."
-  (interactive)
-  (setq mac-command-modifier 'meta)
-  (setq mac-option-modifier 'control)
-  (global-set-key [kp-delete] 'delete-char))
-
-(when (memq window-system '(mac ns))
-  (samer-mac-kinesis-keybindings)
-  (exec-path-from-shell-initialize)
-  ;; Temporary hack. Need to write `exec-path-from-shell-copy-all-envs'.
-  (exec-path-from-shell-copy-env "EDITOR")
-  (exec-path-from-shell-copy-env "PYTHONPATH"))
 
 ;; Add Lisp dir to loadpath.
 (defvar my-lisp-dir (expand-file-name "lisp" user-emacs-directory)
@@ -75,17 +53,16 @@
 (require 'i-utils)
 (require 'i-mode-config)
 (require 'i-keys)
-;;(require 'i-custom)
 (load custom-file)
 
-(if (string= (getenv "HOSTNAME") "silversheep")
-    (custom-set-faces
-     ;; custom-set-faces was added by Custom.
-     ;; If you edit it by hand, you could mess it up, so be careful.
-     ;; Your init file should contain only one such instance.
-     ;; If there is more than one, they won't work right.
-     '(default ((t (:height 100))))))
-
-;;; init.el ends here
+;; (if (string= (getenv "HOSTNAME") "silversheep")
+;;     (custom-set-faces
+;;      ;; custom-set-faces was added by Custom.
+;;      ;; If you edit it by hand, you could mess it up, so be careful.
+;;      ;; Your init file should contain only one such instance.
+;;      ;; If there is more than one, they won't work right.
+;;      '(default ((t (:height 100))))))
 (put 'downcase-region 'disabled nil)
 (put 'narrow-to-region 'disabled nil)
+
+;;; init.el ends here

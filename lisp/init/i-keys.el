@@ -196,7 +196,6 @@
 (global-set-key (kbd "M-\' m") 'magit-status)
 
 ;; Fancy bindings under s-x
-(global-set-key (kbd "s-x r") 'ruby-mode)
 (global-set-key (kbd "s-x m") 'menu-bar-mode)
 (global-set-key (kbd "s-x s-x") 'visual-line-mode)
 

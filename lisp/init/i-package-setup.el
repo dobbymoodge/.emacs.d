@@ -30,17 +30,12 @@
 
 ;; install packages
 (setq packages '(
-                 ace-jump-mode
-                 ace-window
-                 ag
                  ample-theme
                  company
-                 company-go
                  ctags
                  deft
                  elpy
                  exec-path-from-shell
-                 flx-ido
                  flycheck
                  gist
                  git-gutter
@@ -51,12 +46,9 @@
                  magit
                  markdown-mode
                  markdown-toc
-                 nm
-                 org-bullets
                  php-mode
                  popwin
                  projectile
-                 ruby-block
                  smartparens
                  smex
                  w3m
