@@ -19,10 +19,9 @@
 ;; helm
 
 (require 'helm)
-(require 'helm-config)
 (helm-mode 1)
-(when (executable-find "curl")
-  (setq helm-google-suggest-use-curl-p t))
+;; (when (executable-find "curl")
+;;   (setq helm-google-suggest-use-curl-p t))
 
 (setq helm-split-window-in-side-p t
       helm-move-to-line-cycle-in-source t
